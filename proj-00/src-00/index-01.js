@@ -6,6 +6,6 @@ line-code-added:
 const { take, map, combineAll } = require('rxjs/operators');
 const { interval } = require('rxjs');
 
-const source$ = interval(1000).pipe(take(2));
+const source$ = interval(1000).pipe(take(5));
 
 source$.subscribe(console.log);
