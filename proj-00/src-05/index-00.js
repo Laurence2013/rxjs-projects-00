@@ -59,6 +59,17 @@ const result01$ = source02$.pipe(
 	buffer(interval(4000)),
 	take(3)
 );
+const result01f_00$ = source02$.pipe(
+	map((data00, indx) => data00[indx].name),
+	map((data01, indx) => data01[indx].id),
+	buffer(interval(4000)),
+	take(3)
+);
+const result01f_01$ = source02$.pipe(
+	map((data00, indx) => data00[indx].id),
+	buffer(interval(4000)),
+	take(1)
+);
 const result01a$ = source02a$.pipe(
 	map(data00 => data00.name),
 	buffer(interval(4000)),
@@ -85,4 +96,4 @@ const result01e$ = source02b$.pipe(
 	map(data00 => data00.map(data01 => data01.name)),
 	buffer(interval(1000))
 );
-result01$.subscribe(res => console.log(`API response: ${res}`));
+result01f_01$.subscribe(res => console.log(`API response: ${res}`));
