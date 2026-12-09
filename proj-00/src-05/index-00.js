@@ -85,4 +85,4 @@ const result01e$ = source02b$.pipe(
 	map(data00 => data00.map(data01 => data01.name)),
 	buffer(interval(1000))
 );
-//result01e$.subscribe(res => console.log(`API response: ${res}`));
+result01$.subscribe(res => console.log(`API response: ${res}`));

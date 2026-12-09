@@ -14,10 +14,10 @@ const apiData01$ = from([1,2,3,4,5,6,7,8,9,10]);
 const apiRequest00$ = apiData00$.pipe(
 	delay(3000),
 	buffer(interval(3000)),
-	take(1)
+	take(2)
 );
 const apiRequest01$ = apiData01$.pipe(
 	bufferCount(2),
 	concatMap(batch00 => of(`Processing batch: ${batch00}`).pipe(delay(1000)))
 );
-apiRequest01$.subscribe(console.log);
+apiRequest00$.subscribe(console.log);
