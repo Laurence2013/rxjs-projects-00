@@ -17,7 +17,11 @@ const source01a$ = of(1,2,3,4,5,6,7,8,9,10,11,12,13,14,15).pipe(delay(1000));
 const source01b$ = of([1,2,3,4,5,6,7,8,9,10,11,12,13,14,15]).pipe(delay(1000));
 const source01c$ = of(1,2,3).pipe(delay(1000));
 const result00$ = source00$.pipe(buffer(source01$), take(3));
-result00$.subscribe(vals => console.log(`Buffered values: ${vals}`));
+const result00_00$ = source00$.pipe(buffer(5000), take(3));
+const result02$ = timer(5000).pipe(buffer(interval(1500)), take(3));
+const result02_00$ = timer(5000).pipe(buffer(1500), take(3));
+//result02$.subscribe(vals => console.log(`Buffered values: ${vals}`));
+result02$.subscribe(console.log);
 
 //desc 02
 const source02$ = of(
@@ -96,4 +100,4 @@ const result01e$ = source02b$.pipe(
 	map(data00 => data00.map(data01 => data01.name)),
 	buffer(interval(1000))
 );
-result01f_01$.subscribe(res => console.log(`API response: ${res}`));
+//result01f_01$.subscribe(res => console.log(`API response: ${res}`));
